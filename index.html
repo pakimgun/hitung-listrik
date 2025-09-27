@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KUMPUL_TUGAS_TKJ</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* Light gray background */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        /* Custom scrollbar for activity log */
+        .activity-log-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        .activity-log-container::-webkit-scrollbar-track {
+            background: #e5e7eb; /* Gray-200 */
+            border-radius: 10px;
+        }
+        .activity-log-container::-webkit-scrollbar-thumb {
+            background: #9ca3af; /* Gray-400 */
+            border-radius: 10px;
+        }
+        .activity-log-container::-webkit-scrollbar-thumb:hover {
+            background: #6b7280; /* Gray-500 */
+        }
+
+        /* Progress Bar Modal Specific Styles */
+        .progress-modal {
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .progress-modal-content {
+            transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+        }
+        .progress-bar {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 16px;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #e0e0e0; /* Light grey background for the bar track */
+        }
+        .progress-bar::-webkit-progress-bar {
+            background-color: #e0e0e0;
+        }
+        .progress-bar::-webkit-progress-value {
+            background-color: #3b82f6; /* Blue-500 */
+            border-radius: 8px;
+        }
+        .progress-bar::-moz-progress-bar {
+            background-color: #3b82f6; /* Blue-500 */
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body class="p-4">
+
+    <!-- Header Section -->
+    <header class="w-full bg-blue-700 text-white py-4 px-8 shadow-md rounded-lg mb-8">
+        <div class="container mx-auto flex justify-between items-center">
+            <!-- Logo/Nama Aplikasi -->
+            <a href="index.html" class="text-2xl font-bold text-white tracking-wide">KUMPUL TUGAS</a>
+
+            <!-- Navigasi -->
+            <nav class="hidden md:flex space-x-6">
+                <a href="index.html" class="hover:text-blue-200 transition duration-150 ease-in-out">Halaman Siswa</a>
+                <a href="teacher_dashboard.html" class="hover:text-blue-200 transition duration-150 ease-in-out">Dashboard Guru</a>
+            </nav>
+
+            <!-- Hamburger Menu for Mobile (requires JavaScript) -->
+            <button class="md:hidden text-white text-2xl">
+                &#9776;
+            </button>
+        </div>
+    </header>
+
+    <main class="container mx-auto bg-white rounded-xl shadow-lg p-8 w-full max-w-6xl flex flex-col lg:flex-row gap-8">
+
+        <!-- Form Pengumpulan Tugas (Left Section) -->
+        <div class="flex-1">
+            <h1 class="text-3xl font-bold text-gray-800 mb-6 text-center lg:text-center bg-blue-100 text-blue-800 py-2 px-4 rounded-md inline-block mx-auto">Formulir Pengumpulan Tugas TKJ_SMART</h1>
+            <form id="assignmentForm" class="space-y-5">
+                <div>
+                    <label for="nis" class="block text-sm font-medium text-gray-700 mb-1">NIS:</label>
+                    <input type="text" id="nis" name="nis" required
+                           class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition duration-150 ease-in-out">
+                </div>
+                <div>
+                    <label for="nama" class="block text-sm font-medium text-gray-700 mb-1">Nama:</label>
+                    <input type="text" id="nama" name="nama" required
+                           class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition duration-150 ease-in-out">
+                </div>
+                <div>
+                    <label for="kelas" class="block text-sm font-medium text-gray-700 mb-1">Kelas:</label>
+                    <select id="kelas" name="kelas" required
+                            class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition duration-150 ease-in-out">
+                        <option value="">Pilih Kelas</option>
+                        <option value="X TJKT 1">X TJKT 1</option>
+                        <option value="X TJKT 2">X TJKT 2</option>
+                        <option value="X TJKT 3">X TJKT 3</option>
+                        <option value="XI TKJ 1">XI TKJ 1</option>
+                        <option value="XI TKJ 2">XI TKJ 2</option>
+                        <option value="XI TKJ 3">XI TKJ 3</option>
+                        <option value="XII TKJ 1">XII TKJ 1</option>
+                        <option value="XII TKJ 2">XII TKJ 2</option>
+                        <option value="XII TKJ 3">XII TKJ 3</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="kodeGuru" class="block text-sm font-medium text-gray-700 mb-1">Kode Guru:</label>
+                    <select id="kodeGuru" name="kodeGuru" required
+                            class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition duration-150 ease-in-out">
+                        <option value="">Pilih Kode Guru</option>
+                        <option value="BW">BW</option>
+                        <option value="FU">FU</option>
+                        <option value="NH">NH</option>
+                        <option value="IG">IG</option>
+                        <option value="DI">DI</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="namaTugas" class="block text-sm font-medium text-gray-700 mb-1">Nama Tugas:</label>
+                    <input type="text" id="namaTugas" name="namaTugas" required
+                           class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition duration-150 ease-in-out">
+                </div>
+                <div>
+                    <label for="jenisTugas" class="block text-sm font-medium text-gray-700 mb-1">Jenis Tugas:</label>
+                    <select id="jenisTugas" name="jenisTugas" required
+                            class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition duration-150 ease-in-out">
+                        <option value="">Pilih Jenis Tugas</option>
+                        <option value="FILE">File</option>
+                        <option value="URL">URL</option>
+                        <option value="FOTO">Foto</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="uploadTugas" class="block text-sm font-medium text-gray-700 mb-1">Upload Tugas:</label>
+                    <!-- capture attribute will be added/removed by JavaScript -->
+                    <input type="file" id="uploadTugas" name="uploadTugas[]" required
+                           class="mt-1 block w-full text-sm text-gray-500
+                                  file:mr-4 file:py-2 file:px-4
+                                  file:rounded-full file:border-0
+                                  file:text-sm file:font-semibold
+                                  file:bg-blue-50 file:text-blue-700
+                                  hover:file:bg-blue-100 transition duration-150 ease-in-out">
+                </div>
+                <button type="submit"
+                        class="w-full bg-blue-600 text-white py-3 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 font-semibold text-lg transition duration-200 ease-in-out transform hover:scale-105">
+                    Kirim Tugas
+                </button>
+            </form>
+        </div>
+
+        <!-- Log Aktivitas (Right Section) -->
+        <div class="flex-1 bg-gray-50 rounded-lg p-6 shadow-inner">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4 text-center lg:text-left">Daftar Tugas yang Berhasil Terkumpul</h2>
+            <div id="activityLog" class="activity-log-container space-y-3 h-96 overflow-y-auto pr-2">
+                <!-- Log entries will be dynamically added here -->
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Pop-up Notifikasi -->
+    <div id="notificationModal" class="fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center hidden">
+        <div class="bg-white p-8 rounded-xl shadow-2xl max-w-md w-full text-center transform scale-95 opacity-0 transition-all duration-300 ease-out" id="modalContent">
+            <h3 class="text-2xl font-bold text-gray-800 mb-4">Pengiriman Berhasil!</h3>
+            <p id="notificationMessage" class="text-gray-700 text-lg mb-6"></p>
+            <button id="closeModal" class="bg-blue-600 text-white py-2 px-6 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 font-medium transition duration-200 ease-in-out">
+                Tutup
+            </button>
+        </div>
+    </div>
+
+    <!-- Progress Bar Pop-up -->
+    <div id="progressBarModal" class="progress-modal fixed inset-0 flex items-center justify-center hidden opacity-0">
+        <div class="progress-modal-content bg-white p-8 rounded-xl shadow-2xl max-w-sm w-full text-center transform scale-95">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">Mengunggah Tugas...</h3>
+            <progress id="progressBar" class="progress-bar w-full h-4 mb-3" value="0" max="100"></progress>
+            <p id="progressPercentage" class="text-gray-700 text-sm">0%</p>
+            <p class="text-gray-500 text-xs mt-2">Mohon tunggu, jangan tutup halaman ini.</p>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="w-full bg-gray-800 text-white py-4 mt-8 rounded-lg shadow-md">
+        <div class="container mx-auto text-center text-sm">
+            <p>&copy; 2025 Sistem Pengumpulan Tugas. Hak Cipta Dilindungi.</p>
+            <p>Dibuat dengan &#x2764; oleh Tim TKJ-SMART.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const assignmentForm = document.getElementById('assignmentForm');
+            const notificationModal = document.getElementById('notificationModal');
+            const modalContent = document.getElementById('modalContent');
+            const notificationMessage = document.getElementById('notificationMessage');
+            const closeModalButton = document.getElementById('closeModal');
+            const activityLog = document.getElementById('activityLog');
+            const uploadTugasInput = document.getElementById('uploadTugas');
+
+            // Progress Bar elements
+            const progressBarModal = document.getElementById('progressBarModal');
+            const progressBar = document.getElementById('progressBar');
+            const progressPercentage = document.getElementById('progressPercentage');
+
+            // Function to show progress bar modal
+            function showProgressBarModal() {
+                progressBar.value = 0;
+                progressPercentage.textContent = '0%';
+                progressBarModal.classList.remove('hidden', 'opacity-0');
+                progressBarModal.classList.add('opacity-100');
+                progressBarModal.querySelector('.progress-modal-content').classList.remove('scale-95', 'opacity-0');
+                progressBarModal.querySelector('.progress-modal-content').classList.add('scale-100', 'opacity-100');
+            }
+
+            // Function to hide progress bar modal
+            function hideProgressBarModal() {
+                progressBarModal.querySelector('.progress-modal-content').classList.remove('scale-100', 'opacity-100');
+                progressBarModal.querySelector('.progress-modal-content').classList.add('scale-95', 'opacity-0');
+                setTimeout(() => {
+                    progressBarModal.classList.add('hidden', 'opacity-0');
+                }, 300); // Match transition duration
+            }
+
+            // Function to add a new entry to the activity log
+            function addLogEntry(namaTugas, nama, kodeGuru) {
+                // Waktu tidak lagi ditampilkan, hanya detail tugas
+                const newLogHtml = `
+                    <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200 text-sm text-gray-600 animate-fade-in">
+                        <p>Tugas <span class="font-semibold">${namaTugas}</span> dari <span class="font-semibold">${nama}</span> telah diserahkan ke <span class="font-semibold">${kodeGuru}</span>.</p>
+                    </div>
+                `;
+                // Add new log entry to the top
+                activityLog.insertAdjacentHTML('afterbegin', newLogHtml);
+
+                // Keep only the latest 10 entries
+                while (activityLog.children.length > 10) {
+                    activityLog.removeChild(activityLog.lastChild);
+                }
+            }
+
+            // Handle visibility of file input vs URL input based on Jenis Tugas
+            document.getElementById('jenisTugas').addEventListener('change', function() {
+                const selectedType = this.value;
+                const uploadContainer = uploadTugasInput.parentElement;
+                const urlInputId = 'urlTugas';
+                let urlInput = document.getElementById(urlInputId);
+
+                // Hide URL input and remove its required attribute by default
+                if (urlInput) {
+                    urlInput.style.display = 'none';
+                    urlInput.removeAttribute('required');
+                }
+
+                // Reset file input display and required attribute by default
+                uploadTugasInput.style.display = 'block';
+                uploadTugasInput.setAttribute('required', 'required');
+                uploadTugasInput.removeAttribute('capture'); // Remove capture by default
+                uploadTugasInput.removeAttribute('accept'); // Remove accept by default
+                uploadTugasInput.removeAttribute('multiple'); // Remove multiple by default
+                uploadContainer.querySelector('label[for="uploadTugas"]').textContent = 'Upload Tugas:';
+
+
+                if (selectedType === 'URL') {
+                    // Hide file input, show URL input
+                    uploadTugasInput.style.display = 'none';
+                    uploadTugasInput.removeAttribute('required');
+
+                    if (!urlInput) {
+                        // Create URL input if it doesn't exist
+                        urlInput = document.createElement('input');
+                        urlInput.setAttribute('type', 'url');
+                        urlInput.setAttribute('id', urlInputId);
+                        urlInput.setAttribute('name', 'uploadTugas'); // Use same name for backend consistency
+                        urlInput.setAttribute('placeholder', 'Masukkan URL tugas di sini');
+                        urlInput.classList.add('mt-1', 'block', 'w-full', 'px-4', 'py-2', 'border', 'border-gray-300', 'rounded-md', 'shadow-sm', 'focus:ring-blue-500', 'focus:border-blue-500', 'sm:text-sm', 'transition', 'duration-150', 'ease-in-out');
+                        uploadContainer.appendChild(urlInput);
+                    }
+                    urlInput.style.display = 'block';
+                    urlInput.setAttribute('required', 'required');
+                    uploadContainer.querySelector('label[for="uploadTugas"]').textContent = 'URL Tugas:';
+
+                } else if (selectedType === 'FOTO') {
+                    // Show file input, add capture="camera" (no multiple for single photo)
+                    uploadTugasInput.setAttribute('capture', 'camera');
+                    uploadTugasInput.setAttribute('accept', 'image/*'); // Suggest image files
+                    // Do NOT add multiple attribute for single photo
+                    uploadContainer.querySelector('label[for="uploadTugas"]').textContent = 'Ambil Foto Tugas:';
+                } else if (selectedType === 'FILE') {
+                    // Show file input, allow multiple files
+                    uploadTugasInput.setAttribute('multiple', 'multiple'); // Allow multiple files
+                    uploadContainer.querySelector('label[for="uploadTugas"]').textContent = 'Upload Tugas (Bisa Lebih Dari 1 File):';
+                }
+                // If selectedType is empty, default state (show file input, no capture, no multiple) is already set
+            });
+
+            // Trigger change event on load to set initial state correctly
+            document.getElementById('jenisTugas').dispatchEvent(new Event('change'));
+
+
+            assignmentForm.addEventListener('submit', (event) => {
+                event.preventDefault(); // Prevent default form submission
+
+                const formData = new FormData(assignmentForm);
+                const namaTugas = formData.get('namaTugas');
+                const nama = formData.get('nama');
+                const kodeGuru = formData.get('kodeGuru');
+                const jenisTugas = formData.get('jenisTugas');
+
+                // If jenisTugas is URL, ensure the correct input value is taken
+                if (jenisTugas === 'URL') {
+                    const urlInput = document.getElementById('urlTugas');
+                    const urlTugas = urlInput ? urlInput.value : ''; // Get value from URL input
+                    formData.set('uploadTugas', urlTugas); // Update formData with URL value
+                }
+
+                // Show progress bar only if files are being uploaded (not URL)
+                if (jenisTugas !== 'URL') {
+                    showProgressBarModal();
+                }
+
+                const xhr = new XMLHttpRequest();
+                xhr.open('POST', 'submit_assignment.php', true);
+
+                // Listen for upload progress
+                xhr.upload.onprogress = function(event) {
+                    if (event.lengthComputable) {
+                        const percentComplete = (event.loaded / event.total) * 100;
+                        progressBar.value = percentComplete;
+                        progressPercentage.textContent = `${Math.round(percentComplete)}%`;
+                    }
+                };
+
+                // Listen for when the request is complete
+                xhr.onload = function() {
+                    hideProgressBarModal(); // Hide progress bar regardless of success/failure
+                    if (xhr.status === 200) {
+                        try {
+                            const result = JSON.parse(xhr.responseText);
+                            if (result.success) {
+                                notificationMessage.textContent = `Terimakasih, Tugas ${namaTugas} dari ${nama} telah diserahkan ke ${kodeGuru} dan menunggu diperiksa.`;
+                                assignmentForm.reset(); // Clear the form
+                                // Manually reset URL input if it was active
+                                const urlInput = document.getElementById('urlTugas');
+                                if (urlInput) {
+                                    urlInput.value = '';
+                                }
+                                // Reset Jenis Tugas dropdown and trigger change to show file input again
+                                document.getElementById('jenisTugas').value = '';
+                                document.getElementById('jenisTugas').dispatchEvent(new Event('change'));
+
+                                showNotificationModal();
+                                fetchActivityLog(); // Refresh activity log from backend
+                            } else {
+                                notificationMessage.textContent = `Terjadi kesalahan: ${result.message || 'Gagal mengirim tugas.'}`;
+                                showNotificationModal();
+                            }
+                        } catch (e) {
+                            console.error('Error parsing JSON response:', e, xhr.responseText);
+                            notificationMessage.textContent = `Terjadi kesalahan pada respons server. Respons tidak valid: ${xhr.responseText.substring(0, 100)}...`;
+                            showNotificationModal();
+                        }
+                    } else {
+                        console.error('Server responded with status:', xhr.status, xhr.statusText, xhr.responseText);
+                        notificationMessage.textContent = `Terjadi kesalahan server (${xhr.status}). Silakan coba lagi.`;
+                        showNotificationModal();
+                    }
+                };
+
+                // Listen for network errors
+                xhr.onerror = function() {
+                    hideProgressBarModal(); // Hide progress bar on network error
+                    console.error('Network error during upload.');
+                    notificationMessage.textContent = `Terjadi kesalahan jaringan saat mengunggah tugas.`;
+                    showNotificationModal();
+                };
+
+                xhr.send(formData); // Send the form data
+            });
+
+            function showNotificationModal() {
+                notificationModal.classList.remove('hidden');
+                setTimeout(() => {
+                    modalContent.classList.remove('scale-95', 'opacity-0');
+                    modalContent.classList.add('scale-100', 'opacity-100');
+                }, 10); // Small delay for transition to apply
+            }
+
+            function hideNotificationModal() {
+                modalContent.classList.remove('scale-100', 'opacity-100');
+                modalContent.classList.add('scale-95', 'opacity-0');
+                setTimeout(() => {
+                    notificationModal.classList.add('hidden');
+                }, 300); // Match transition duration
+            }
+
+            closeModalButton.addEventListener('click', hideNotificationModal);
+            notificationModal.addEventListener('click', (event) => {
+                if (event.target === notificationModal) {
+                    hideNotificationModal();
+                }
+            });
+
+            // Function to fetch activity log from backend
+            async function fetchActivityLog() {
+                try {
+                    const response = await fetch('get_activity_log.php');
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        activityLog.innerHTML = ''; // Clear current logs
+                        result.data.forEach(log => {
+                            // Waktu tidak lagi ditampilkan
+                            const newLogHtml = `
+                                <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200 text-sm text-gray-600 animate-fade-in">
+                                    <p>Tugas <span class="font-semibold">${log.nama_tugas}</span> dari <span class="font-semibold">${log.nama}</span> telah diserahkan ke <span class="font-semibold">${log.kode_guru}</span>.</p>
+                                </div>
+                            `;
+                            activityLog.insertAdjacentHTML('beforeend', newLogHtml);
+                        });
+                    } else {
+                        console.error('Error from get_activity_log.php:', result.message);
+                        activityLog.innerHTML = `<p class="text-red-500">Gagal memuat log aktivitas: ${result.message}</p>`;
+                    }
+                } catch (error) {
+                    console.error('Error fetching activity log:', error);
+                    activityLog.innerHTML = `<p class="text-red-500">Terjadi kesalahan jaringan saat memuat log aktivitas.</p>`;
+                }
+            }
+
+            // Fetch logs on page load
+            fetchActivityLog();
+            // Refresh logs every 10 seconds (optional, but good for real-time feel)
+            setInterval(fetchActivityLog, 10000);
+        });
+    </script>
+</body>
+</html>

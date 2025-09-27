@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KUMPUL_TUGAS_TKJ</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* Light gray background */
+            min-height: 100vh; /* Ensure body takes full viewport height */
+            display: flex;
+            flex-direction: column; /* Arrange children in a column */
+            align-items: center; /* Center flex items horizontally (this is key for login-container) */
+            justify-content: center; /* Center flex items vertically if content is short */
+            padding: 1rem; /* General padding for the body */
+            padding-top: 6rem; /* Add padding for fixed header */
+            padding-bottom: 6rem; /* Add padding for fixed footer */
+            box-sizing: border-box; /* Include padding in element's total width and height */
+        }
+        .login-container {
+            max-width: 400px;
+            width: 100%; /* Take full width up to max-width */
+            /* Removed margin-top and margin-bottom as padding on body handles spacing */
+            flex-shrink: 0; /* Prevent it from shrinking too much */
+            flex-grow: 0; /* Prevent it from growing and pushing footer too far */
+            display: flex; /* Make it a flex container to center its content */
+            flex-direction: column;
+            justify-content: center; /* Center content vertically within itself */
+            align-items: center; /* Center content horizontally within itself */
+        }
+        /* Ensure the form inside is also centered */
+        .login-container form {
+            width: 100%; /* Take full width of its parent (login-container) */
+            max-width: 400px; /* Limit form width */
+        }
+        /* Adjust fixed header/footer to not overlap padding */
+        header, footer {
+            width: 100%;
+            left: 0;
+            right: 0;
+        }
+        header {
+            top: 0;
+        }
+        footer {
+            bottom: 0;
+        }
+    </style>
+</head>
+<body class="p-4">
+
+    <!-- Header Section -->
+    <header class="w-full bg-blue-700 text-white py-4 px-8 shadow-md rounded-lg mb-8 fixed top-0 left-0 right-0 z-10">
+        <div class="container mx-auto flex justify-between items-center">
+            <!-- Logo/Nama Aplikasi -->
+            <a href="index.html" class="text-2xl font-bold text-white tracking-wide">KUMPUL TUGAS</a>
+
+            <!-- Navigasi -->
+            <nav class="hidden md:flex space-x-6">
+                <a href="index.html" class="hover:text-blue-200 transition duration-150 ease-in-out">Halaman Siswa</a>
+                <a href="teacher_dashboard.html" class="font-semibold text-blue-200 transition duration-150 ease-in-out">Dashboard Guru</a>
+            </nav>
+
+            <!-- Hamburger Menu for Mobile (requires JavaScript) -->
+            <button class="md:hidden text-white text-2xl">
+                &#9776;
+            </button>
+        </div>
+    </header>
+
+    <main class="login-container bg-white rounded-xl shadow-lg p-8">
+        <h1 class="text-3xl font-bold text-gray-800 mb-6 text-center bg-blue-100 text-blue-800 py-2 px-4 rounded-md inline-block mx-auto">Login Guru</h1>
+
+        <form id="loginForm" class="space-y-5">
+            <div>
+                <label for="username" class="block text-sm font-medium text-gray-700 mb-1">Username:</label>
+                <input type="text" id="username" name="username" required
+                       class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition duration-150 ease-in-out">
+            </div>
+            <div>
+                <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Password:</label>
+                <input type="password" id="password" name="password" required
+                       class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition duration-150 ease-in-out">
+            </div>
+            <p id="loginMessage" class="text-red-600 text-sm text-center hidden"></p>
+            <button type="submit"
+                    class="w-full bg-blue-600 text-white py-3 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 font-semibold text-lg transition duration-200 ease-in-out transform hover:scale-105">
+                Login
+            </button>
+        </form>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="w-full bg-gray-800 text-white py-4 mt-8 rounded-lg shadow-md fixed bottom-0 left-0 right-0 z-10">
+        <div class="container mx-auto text-center text-sm">
+            <p>&copy; 2025 Sistem Pengumpulan Tugas. Hak Cipta Dilindungi.</p>
+            <p>Dibuat dengan &#x2764; oleh Tim TKJ-SMART.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loginForm = document.getElementById('loginForm');
+            const loginMessage = document.getElementById('loginMessage');
+
+            // Check if already logged in (for demo purposes using sessionStorage)
+            if (sessionStorage.getItem('teacherLoggedIn') === 'true') {
+                window.location.href = 'teacher_dashboard_content.html'; // Redirect to actual dashboard
+            }
+
+            loginForm.addEventListener('submit', async (event) => {
+                event.preventDefault();
+
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+
+                loginMessage.classList.add('hidden'); // Hide previous messages
+
+                try {
+                    const response = await fetch('teacher_login.php', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ username, password })
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success) {
+                        sessionStorage.setItem('teacherLoggedIn', 'true'); // Mark as logged in
+                        window.location.href = 'teacher_dashboard_content.html'; // Redirect
+                    } else {
+                        loginMessage.textContent = result.message || 'Login gagal. Silakan coba lagi.';
+                        loginMessage.classList.remove('hidden');
+                    }
+                } catch (error) {
+                    console.error('Error during login:', error);
+                    loginMessage.textContent = 'Terjadi kesalahan jaringan atau server.';
+                    loginMessage.classList.remove('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
